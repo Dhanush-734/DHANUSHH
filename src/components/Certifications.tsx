@@ -9,7 +9,11 @@ import {
   Check,
   ExternalLink,
   X,
-  FileCheck2
+  FileCheck2,
+  Sparkles,
+  Terminal,
+  BarChart3,
+  Briefcase
 } from 'lucide-react';
 import { sfx } from '../utils/sound';
 
@@ -21,6 +25,7 @@ export interface CertificationItem {
   badgeColor: string;
   issuedDate: string;
   credentialId: string;
+  verifyUrl?: string;
   skills: string[];
   description: string;
   scoreHighlight?: string;
@@ -59,6 +64,71 @@ export const Certifications: React.FC = () => {
         exam: '58.5 / 75',
         candidates: 'Top rank among 4,819 candidates'
       }
+    },
+    {
+      id: 'oracle-oci-foundations',
+      title: 'Oracle Cloud Infrastructure Certified Foundations Associate',
+      issuer: 'Oracle',
+      badge: 'ORACLE CERTIFIED',
+      badgeColor: 'bg-[#ff7777] text-[#1c1b1b]',
+      issuedDate: 'Issued Nov 2026 • Expires Nov 2028',
+      credentialId: 'C6DE59B6C926C2479A3D019394DDA31158C66D28FE6D061DAC02AF9EDF0550CB',
+      verifyUrl: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=C6DE59B6C926C2479A3D019394DDA31158C66D28FE6D061DAC02AF9EDF0550CB',
+      skills: ['Oracle Cloud (OCI)', 'Cloud Infrastructure', 'IAM & Security', 'Cloud Storage', 'Networking'],
+      description:
+        'Earned the Oracle Cloud Infrastructure Certified Foundations Associate credential demonstrating foundational knowledge of OCI core services, security, identity, pricing, and cloud architecture.'
+    },
+    {
+      id: 'sap-joule-studio-developer',
+      title: 'SAP Certified — Joule Studio Developer',
+      issuer: 'SAP',
+      badge: 'SAP CERTIFIED',
+      badgeColor: 'bg-[#ffd84d] text-[#1c1b1b]',
+      issuedDate: 'Credly Verified Digital Badge',
+      credentialId: 'f3c36f72-8fee-4dc8-9fc0-b063d38b55b5',
+      verifyUrl: 'https://www.credly.com/badges/f3c36f72-8fee-4dc8-9fc0-b063d38b55b5/public_url',
+      skills: ['SAP Joule Studio', 'Agentic Workflows', 'SAP BTP', 'AI Assistants', 'Enterprise Automation'],
+      description:
+        'SAP Certified Joule Studio Developer credential verified on Credly for designing and building AI skills, agents, and automated enterprise workflows with SAP Joule Studio.'
+    },
+    {
+      id: 'nptel-joy-of-computing-python',
+      title: 'The Joy of Computing Using Python (Elite + Silver)',
+      issuer: 'NPTEL (MoE, Govt. of India) & IIT Madras',
+      badge: 'ELITE + SILVER (85%)',
+      badgeColor: 'bg-[#9be5c3] text-[#1c1b1b]',
+      issuedDate: 'Jul - Oct 2026 (12-Week Course, 4 Credits)',
+      credentialId: 'NPTEL26CS136S1174200144',
+      scoreHighlight: '85% (Assignments 24.75/25, Exam 60/75)',
+      skills: ['Python', 'Problem Solving', 'Algorithms', 'Data Structures', 'Automation'],
+      description:
+        'Awarded Elite + Silver medal certification by IIT Madras (85% consolidated score: 24.75/25 assignments, 60/75 proctored exam) among 29,349 registered candidates.'
+    },
+    {
+      id: 'clt-internship-da-bi',
+      title: 'Data Analytics & Business Intelligence Internship (90+ Hours)',
+      issuer: 'Career Ladder Technologies Pvt. Ltd.',
+      badge: 'INTERNSHIP CERTIFICATE',
+      badgeColor: 'bg-[#69c9f0] text-[#1c1b1b]',
+      issuedDate: '01 Jun 2026 – 31 Aug 2026 (Issued 07 Sep 2026)',
+      credentialId: 'CLT/CAC/DA/2026/024',
+      verifyUrl: 'https://www.linkedin.com/company/cl-tech25/',
+      skills: ['SQL', 'Python', 'Snowflake', 'Alteryx', 'Power BI', 'MS Fabric', 'UiPath', 'Data Governance'],
+      description:
+        'Completed a 3-month (90+ hours) practical Data Analytics & BI internship, delivering The Marketing Campaign & Multi-Channel ROI Analytics Platform using SQL, Python, Snowflake, Alteryx, Power BI, Fabric, Power Query, UiPath, Power Automate, and Generative AI.'
+    },
+    {
+      id: 'clt-data-analyst-course',
+      title: 'Data Analyst for Business Excellence & Innovation',
+      issuer: 'Career Ladder Technologies & Canara College (MCA)',
+      badge: 'COURSE COMPLETION',
+      badgeColor: 'bg-[#ffe07e] text-[#1c1b1b]',
+      issuedDate: 'Issued 2026',
+      credentialId: 'CLT/CAC/DA/2026/017',
+      verifyUrl: 'https://www.linkedin.com/company/cl-tech25/',
+      skills: ['Data Analytics', 'Business Intelligence', 'Power BI', 'Excel & Power Query', 'SQL'],
+      description:
+        'Certificate of Completion awarded by Career Ladder Technologies in joint association with Canara College (Autonomous), Mangaluru for completing the Data Analyst for Business Excellence & Innovation program.'
     },
     {
       id: 'datacamp-data-engineering',
@@ -142,10 +212,10 @@ export const Certifications: React.FC = () => {
         </div>
         <div className="flex items-center gap-2">
           <span className="font-code text-xs uppercase bg-[#ffd84d] dark:bg-[#FFD43B] text-[#1c1b1b] dark:text-[#101114] px-2.5 py-0.5 border border-[#1c1b1b] dark:border-[#353842] font-black shadow-[1.5px_1.5px_0px_#1c1b1b] dark:shadow-[1.5px_1.5px_0px_#000000]">
-            ⭐ NPTEL ELITE: 84%
+            ⭐ NPTEL ELITE: 85% &amp; 84%
           </span>
           <span className="font-code text-xs uppercase bg-[#9be5c3] dark:bg-[#4ade80] text-[#1c1b1b] px-2.5 py-0.5 border border-[#1c1b1b] dark:border-[#353842] font-black shadow-[1.5px_1.5px_0px_#1c1b1b] dark:shadow-[1.5px_1.5px_0px_#000000]">
-            4 VERIFIED
+            {certifications.length} VERIFIED
           </span>
         </div>
       </div>
@@ -274,6 +344,11 @@ export const Certifications: React.FC = () => {
           .filter((c) => !c.isFeatured)
           .map((cert, index) => {
             const icons = {
+              'oracle-oci-foundations': <Cloud className="w-5 h-5 text-[#1c1b1b] dark:text-[#101114]" />,
+              'sap-joule-studio-developer': <Sparkles className="w-5 h-5 text-[#1c1b1b] dark:text-[#101114]" />,
+              'nptel-joy-of-computing-python': <Terminal className="w-5 h-5 text-[#1c1b1b] dark:text-[#101114]" />,
+              'clt-internship-da-bi': <Briefcase className="w-5 h-5 text-[#1c1b1b] dark:text-[#101114]" />,
+              'clt-data-analyst-course': <BarChart3 className="w-5 h-5 text-[#1c1b1b] dark:text-[#101114]" />,
               'datacamp-data-engineering': <Database className="w-5 h-5 text-[#1c1b1b] dark:text-[#101114]" />,
               'datacamp-aws-concepts': <Cloud className="w-5 h-5 text-[#1c1b1b] dark:text-[#101114]" />,
               'simplilearn-sql': <Code2 className="w-5 h-5 text-[#1c1b1b] dark:text-[#101114]" />
@@ -348,9 +423,25 @@ export const Certifications: React.FC = () => {
                       <span>{copiedId === cert.id ? 'COPIED!' : 'COPY CREDENTIAL ID'}</span>
                     </button>
 
-                    <span className="font-code text-[10px] text-[#006783] dark:text-[#55DFFF] font-bold underline">
-                      Inspect 🔍
-                    </span>
+                    {cert.verifyUrl ? (
+                      <a
+                        href={cert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          sfx.blip(750, 0.05);
+                        }}
+                        className="font-code text-[10px] text-[#006783] dark:text-[#55DFFF] font-bold underline flex items-center gap-0.5"
+                      >
+                        <span>Verify</span>
+                        <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
+                    ) : (
+                      <span className="font-code text-[10px] text-[#006783] dark:text-[#55DFFF] font-bold underline">
+                        Inspect 🔍
+                      </span>
+                    )}
                   </div>
                 </div>
               </motion.div>
@@ -454,7 +545,19 @@ export const Certifications: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-dashed border-[#1c1b1b] dark:border-[#353842] flex justify-end">
+                <div className="pt-3 border-t border-dashed border-[#1c1b1b] dark:border-[#353842] flex items-center justify-between gap-2">
+                  {selectedCert.verifyUrl ? (
+                    <a
+                      href={selectedCert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => sfx.blip(750, 0.05)}
+                      className="font-code text-xs font-black uppercase px-4 py-2 bg-[#9be5c3] text-[#1c1b1b] border-2 border-[#1c1b1b] shadow-[2px_2px_0px_#1c1b1b] hover:bg-[#b0ecd2] flex items-center gap-1.5"
+                    >
+                      <span>Verify Credential</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : <span />}
                   <button
                     onClick={handleCloseModal}
                     className="font-code text-xs font-black uppercase px-4 py-2 bg-white dark:bg-[#191B20] text-[#1c1b1b] dark:text-[#F5F1E8] border-2 border-[#1c1b1b] dark:border-[#353842] shadow-[2px_2px_0px_#1c1b1b] dark:shadow-[2px_2px_0px_#000000] hover:bg-[#ffd84d] cursor-pointer"

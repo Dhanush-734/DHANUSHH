@@ -69,6 +69,63 @@ export const Projects: React.FC = () => {
 
   const projects: ProjectData[] = [
     {
+      id: 'frostguard-ai',
+      fileTitle: 'frostguard_self_healing_dag.py',
+      badge: 'PRESENT_PROJECT',
+      headerBg: 'bg-[#9be5c3] text-[#1c1b1b]',
+      title: 'FrostGuard AI – Self-Healing Data Pipeline',
+      desc: 'An end-to-end self-healing data pipeline operations platform monitoring E-commerce Sales and Yelp AI Sentiment Airflow DAGs with quality gates, Ollama AI root-cause diagnosis, policy-enforced recovery guardrails, and PostgreSQL audit logs.',
+      categories: ['Data Engineering', 'Data Analytics', 'Full Stack Development'],
+      tags: ['Python', 'Apache Airflow', 'PostgreSQL', 'Docker Compose', 'Ollama', 'React', 'Vite'],
+      githubUrl: 'https://github.com/Dhanush-734/frostguard-ai',
+      image: '/projects/frostguard-ai.svg',
+      altText: 'FrostGuard AI - Self-Healing Data Pipeline Control Room and Airflow DAG Architecture',
+      overview: 'A production-style self-healing data pipeline operations platform (Control Room) built on Apache Airflow, Python APIs, PostgreSQL, Ollama, and React to monitor batch pipelines, catch failures early, run AI-assisted diagnosis, and execute policy-enforced recovery.',
+      problemStatement: 'Production data pipelines silently break or stall due to schema mismatches, bad CSV batches, and upstream failures, leaving engineers to manually inspect Airflow logs and PostgreSQL tables to diagnose and recover runs.',
+      solution: 'Engineered FrostGuard AI with orchestrated Airflow DAGs (E-commerce Sales & Yelp AI Sentiment), an automated quality gate, a Python backend API for incident tracking and policy-enforced recovery, local Ollama AI root-cause diagnosis, and a real-time React observability dashboard.',
+      mainFeatures: [
+        'Dual Airflow DAG pipelines: E-commerce Sales validation & insert-only PostgreSQL load, plus Yelp AI Sentiment classification',
+        'Automated Quality Gate catching failed batches and logging structured incidents into PostgreSQL',
+        'AI Diagnosis engine powered by Ollama for automated root-cause analysis and remediation suggestions',
+        'Policy-enforced Recovery Center & Guardrails with full Audit Logs and Data Quality views',
+        'Interactive Pipeline Map & Control Room UI tracking runs in view, success rate, open incidents, and live PostgreSQL row counts',
+        'Containerized multi-service stack orchestrated via Docker Compose'
+      ],
+      architectureFlow: [
+        { step: '01', label: 'Airflow DAG Orchestration', desc: 'Executes frostguard_ecommerce_pipeline & frostguard_yelp_sentiment_pipeline via Docker Compose' },
+        { step: '02', label: 'Quality Gate Check', desc: 'Validates incoming records and records failures or anomalies directly to the incident ledger' },
+        { step: '03', label: 'Ollama AI Diagnosis', desc: 'Python API (ai.py, incidents.py) analyzes failure context and proposes root-cause remediation' },
+        { step: '04', label: 'Policy-Enforced Recovery', desc: 'Recovery Center executes guardrail-validated healing steps and writes immutable audit logs' },
+        { step: '05', label: 'PostgreSQL & React UI', desc: 'Persists clean records and streams live telemetry to the FrostGuard Control Room dashboard' }
+      ],
+      techStackBreakdown: {
+        frontend: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+        backend: ['Python', 'FastAPI', 'Apache Airflow', 'Ollama LLM'],
+        database: ['PostgreSQL', 'SQL Migrations', 'Ledger & Audit Logs'],
+        analyticsOrTools: ['Docker Compose', 'Self-Healing Guardrails', 'Data Quality Monitoring']
+      },
+      metrics: [
+        { label: 'Pipelines Monitored', value: '2 DAGs' },
+        { label: 'Recovery Mode', value: 'Policy AI' },
+        { label: 'Ledger Store', value: 'PostgreSQL' }
+      ],
+      codeSnippet: `# FrostGuard Airflow DAG Run Trigger & Policy Recovery
+with DAG(
+    dag_id="frostguard_yelp_sentiment_pipeline",
+    schedule=None,
+    catchup=False,
+) as dag:
+    def start_frostguard_run(**context) -> dict[str, str]:
+        dag_run = context["dag_run"]
+        payload = {
+            "dag_id": dag.dag_id,
+            "run_id": dag_run.run_id,
+            "logical_date": dag_run.logical_date.isoformat(),
+        }
+        return _post_json("/api/airflow/runs/start", payload)`,
+      codeLanguage: 'PYTHON / AIRFLOW'
+    },
+    {
       id: 'marketing-analytics',
       fileTitle: 'marketing_analytics_platform.tsx',
       badge: 'MARKETING_PLATFORM',
